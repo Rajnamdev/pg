@@ -1,0 +1,149 @@
+.page {
+  padding: 1.5rem 0 4rem;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+/* ── Breadcrumb ─────────────────────────────────── */
+.breadcrumb {
+  font-size: var(--font-size-sm, 14px);
+  color: var(--color-muted, #64748b);
+  margin-bottom: 1.5rem;
+}
+.breadcrumb a {
+  color: var(--color-primary, #6c4dff);
+  text-decoration: none;
+  font-weight: 500;
+}
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ── Top Section Grid ───────────────────────────── */
+.topRow {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+.topRowLeft {
+  width: 100%;
+}
+
+.topRowRight {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1.5px solid var(--color-border, #e2e8f0);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+/* ── Header Block inside Right Col ─────────────── */
+.headerBlock {
+  border-bottom: 1px dashed var(--color-border, #e2e8f0);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.titleLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.pgTitleName {
+  font-size:
+<truncated 14521 bytes>
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e293b;
+  transition: all 0.2s ease;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  outline: none;
+}
+
+.gridIconBtn:hover {
+  background: #ffffff;
+  transform: scale(1.05);
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.photoThumb {
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2.5px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  width: 100%;
+}
+
+.photoThumbActive {
+  border-color: var(--color-primary, #6c4dff) !important;
+}
+
+.photoThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+/* ── Responsive media queries ────────────────────── */
+@media (max-width: 991px) {
+  .topRow, .bottomRow {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .topRowRight {
+    padding: 1.25rem;
+  }
+  .highlightsDetailsGrid {
+    grid-template-columns: 1fr;
+  }
+  .additionalDetailsRow {
+    grid-template-columns: 1fr;
+  }
+  .coverPhoto {
+    height: 280px;
+  }
+  .photoThumb {
+    height: 55px;
+  }
+  .sidebarStickyBlock {
+    position: relative;
+    top: 0;
+  }
+}
+
+The above content shows the entire, complete file contents of the requested file.

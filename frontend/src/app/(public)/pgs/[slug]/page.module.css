@@ -1,0 +1,918 @@
+.page {
+  padding: 1.5rem 0 5rem;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+/* ── Breadcrumb ─────────────────────────────────── */
+.breadcrumb {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-bottom: 1.25rem;
+}
+
+.breadcrumb a {
+  color: #6C4DFF;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+  color: #5b4cdb;
+  text-decoration: underline;
+}
+
+/* ── Top Grid Row (Gallery + Info/Rooms Card) ───── */
+.topRow {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+.topRowLeft {
+  width: 100%;
+}
+
+.topRowRight {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid rgba(108, 77, 255, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(108, 77, 255, 0.02);
+}
+
+/* ── Header Block inside Right Col ──────────────── */
+.headerBlock {
+  border-bottom: 1px dashed rgba(108, 77, 255, 0.12);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.titleLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.pgTitleName {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.metaLine {
+  margin-top: 0.75rem;
+}
+
+.pgLocation {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin: 0;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pgLocation svg {
+  color: #6C4DFF;
+}
+
+.genderBadge {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.boysBadge {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid rgba(29, 78, 216, 0.1);
+}
+
+.girlsBadge {
+  background: #fdf2f8;
+  color: #be185d;
+  border: 1px solid rgba(190, 24, 93, 0.1);
+}
+
+.coedBadge {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid rgba(21, 128, 61, 0.1);
+}
+
+.verifiedBadge {
+  background: #e6f7ed;
+  color: #27ae60;
+  border: 1px solid rgba(39, 174, 96, 0.1);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ── Price Block ────────────────────────────────── */
+.priceRow {
+  margin-bottom: 1.5rem;
+}
+
+.priceContainer {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.priceAmount {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #6C4DFF;
+  letter-spacing: -0.02em;
+}
+
+.pricePer {
+  font-size: 1rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* ── Room Options ──────────────────────────────── */
+.roomTypesSection {
+  margin-bottom: 1.5rem;
+}
+
+.smallSectionTitle {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.roomsListContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.roomListItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.15rem;
+  transition: all 0.25s ease;
+}
+
+.roomListItem:hover {
+  border-color: #6C4DFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108, 77, 255, 0.06);
+}
+
+.roomItemUnavailable {
+  opacity: 0.55;
+  background: #f8fafc;
+}
+
+.roomItemLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.roomItemTypeName {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-transform: capitalize;
+}
+
+.roomMetaTags {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.roomMetaTag {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.roomItemRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.roomItemPriceText {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #6C4DFF;
+}
+
+.roomItemPriceText small {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-left: 2px;
+}
+
+.availableBadge, .fullBadge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.availableBadge {
+  background: #e6f7ed;
+  color: #27ae60;
+  border: 1px solid rgba(39, 174, 96, 0.1);
+}
+
+.fullBadge {
+  background: #fee2e2;
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.1);
+}
+
+/* ── About Section ──────────────────────────────── */
+.aboutPropertySection {
+  margin-bottom: 0px;
+}
+
+.descriptionText {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── Bottom Grid Row (Info Cards + Contact Sidebar) ── */
+.bottomRow {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.mainDetails {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.reviewsContainer {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+}
+
+.bottomRowRight {
+  width: 100%;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.sidebarStickyBlock {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Property Highlights */
+.highlightsBoxCard {
+  background: #ffffff;
+  border: 1px solid rgba(108, 77, 255, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(108, 77, 255, 0.02);
+}
+
+.highlightsTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.01em;
+  border-left: 4px solid #6C4DFF;
+  padding-left: 0.75rem;
+}
+
+.highlightsDetailsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.highlightBlock {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.25rem 0;
+}
+
+.highlightIconWrapper {
+  width: 44px;
+  height: 44px;
+  background: rgba(108, 77, 255, 0.08);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6C4DFF;
+  flex-shrink: 0;
+}
+
+.highlightTexts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.highlightTitleText {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.highlightValueText {
+  font-size: 0.9rem;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Key Amenities Icon Bar */
+.quickAmenitiesRow {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.quickAmenityItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.quickAmenityIconBox {
+  width: 52px;
+  height: 52px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  transition: all 0.2s ease;
+}
+
+.quickAmenityItem:hover .quickAmenityIconBox {
+  transform: translateY(-2px);
+  background: #EEF0FF;
+  color: #6C4DFF;
+  border-color: rgba(108, 77, 255, 0.25);
+}
+
+.quickAmenityDisabled {
+  opacity: 0.25;
+}
+
+.quickAmenityLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+/* House Rules Card */
+.houseRulesCard {
+  background: #ffffff;
+  border: 1px solid rgba(108, 77, 255, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(108, 77, 255, 0.02);
+}
+
+.houseRulesContentGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.houseRuleItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 14px;
+  padding: 0.75rem 1.25rem;
+  flex: 1;
+  min-width: 140px;
+  box-sizing: border-box;
+}
+
+.ruleAllowed {
+  background: #f0fdf4;
+  border: 1px solid rgba(21, 128, 61, 0.1);
+  color: #15803d;
+}
+
+.ruleDisallowed {
+  background: #fef2f2;
+  border: 1px solid rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
+}
+
+.ruleStatusIcon {
+  display: flex;
+  align-items: center;
+}
+
+.ruleTexts {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ruleMainLabel {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+.ruleValueSub {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Amenities Detailed Checklist */
+.amenitiesChecklistSection {
+  background: #ffffff;
+  border: 1px solid rgba(108, 77, 255, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(108, 77, 255, 0.02);
+}
+
+.sectionHeaderTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.01em;
+  border-left: 4px solid #6C4DFF;
+  padding-left: 0.75rem;
+}
+
+.checklistGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.checklistBlock {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.checklistBlock:hover {
+  border-color: #6C4DFF;
+}
+
+.checkIcon {
+  color: #27ae60;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.checklistLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Colleges & Curfew Box */
+.additionalDetailsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.detailsBoxCol {
+  background: #ffffff;
+  border: 1px solid rgba(108, 77, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(108, 77, 255, 0.02);
+}
+
+.detailsTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.collegesFlex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.collegePillItem {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid rgba(29, 78, 216, 0.15);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.curfewBox {
+  background: #fffbeb;
+  border: 1px solid #fef3c7;
+  color: #d97706;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.curfewBox svg {
+  color: #d97706;
+  flex-shrink: 0;
+}
+
+/* Contact Details Box (ContactBox.js) */
+.contactCard {
+  background: #ffffff;
+  border: 1px solid rgba(108, 77, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 25px rgba(108, 77, 255, 0.04);
+}
+
+.contactTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.ownerContact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.phoneBig {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #6C4DFF;
+  letter-spacing: 0.5px;
+  text-align: center;
+  padding: 0.85rem;
+  background: #f8fafc;
+  border: 1px dashed rgba(108, 77, 255, 0.25);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.phoneBig:hover {
+  background: #EEF0FF;
+}
+
+.quickContact {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.whatsappBtn {
+  background: #25d366 !important;
+  color: #ffffff !important;
+}
+
+/* Sidebar Inquiry Card */
+.sidebarInquiryCard {
+  background: #ffffff;
+  border: 1px solid rgba(108, 77, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 25px rgba(108, 77, 255, 0.04);
+}
+
+.sidebarCardTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.sidebarDivider {
+  text-align: center;
+  position: relative;
+  margin: 1rem 0;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sidebarDivider::before, .sidebarDivider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 28%;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.sidebarDivider::before { left: 0; }
+.sidebarDivider::after { right: 0; }
+
+/* ── Image Gallery Styles ───────────────────────── */
+.gallery {
+  margin-bottom: 0px;
+}
+
+.coverPhoto {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 400px;
+  background: #f1f5f9;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.coverImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: linear-gradient(135deg, #EEF0FF 0%, #E8ECFF 60%, #EDF1FF 100%);
+  color: #6C4DFF;
+  text-align: center;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.noPhotosText {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 0.5rem;
+}
+
+.noPhotosSub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.galleryFeaturedBadge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #6C4DFF;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(108, 77, 255, 0.25);
+}
+
+.galleryNavBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1e293b;
+  transition: all 0.25s ease;
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+
+.galleryNavBtn:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.galleryNavPrev {
+  left: 16px;
+}
+
+.galleryNavNext {
+  right: 16px;
+}
+
+.imageCountBadge {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.gridIconBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e293b;
+  transition: all 0.25s ease;
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+
+.gridIconBtn:hover {
+  background: #ffffff;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.photoThumb {
+  height: 70px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2.5px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  width: 100%;
+}
+
+.photoThumbActive {
+  border-color: #6C4DFF !important;
+}
+
+.photoThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+/* ── Responsive media queries ────────────────────── */
+@media (max-width: 991px) {
+  .topRow, .bottomRow {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .mainDetails, .bottomRowRight, .reviewsContainer {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  
+  .topRowRight {
+    padding: 1.5rem;
+  }
+
+  .pgTitleName {
+    font-size: 1.65rem;
+  }
+
+  .highlightsDetailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .additionalDetailsRow {
+    grid-template-columns: 1fr;
+  }
+
+  .coverPhoto {
+    height: 300px;
+  }
+
+  .photoThumb {
+    height: 55px;
+  }
+
+  .sidebarStickyBlock {
+    position: relative;
+    top: 0;
+  }
+}

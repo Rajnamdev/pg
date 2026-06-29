@@ -1,0 +1,36 @@
+# ── Dependencies ──────────────────────────────
+node_modules/
+
+# ── Environment ───────────────────────────────
+.env
+.env.local
+.env.production
+.env*.local
+
+# ── Next.js ───────────────────────────────────
+.next/
+out/
+
+# ── Build outputs ─────────────────────────────
+dist/
+build/
+
+# ── Prisma ────────────────────────────────────
+# Keep schema & migrations, ignore generated client
+backend/node_modules/.prisma/
+
+# ── Logs ─────────────────────────────────────
+*.log
+npm-debug.log*
+logs/
+
+# ── OS ───────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE ──────────────────────────────────────
+.vscode/settings.json
+.idea/
+
+# ── Uploads (if any) ─────────────────────────
+uploads/

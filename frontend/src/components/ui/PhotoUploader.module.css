@@ -1,0 +1,160 @@
+.uploaderContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.dropzone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.dropzone:hover, .dragActive {
+  border-color: #6c4dff;
+  background: rgba(108, 77, 255, 0.02);
+}
+
+.fileInput {
+  display: none;
+}
+
+.dropzoneContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.uploadIcon {
+  color: #64748b;
+  margin-bottom: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.dropzone:hover .uploadIcon {
+  transform: translateY(-2px);
+  color: #6c4dff;
+}
+
+.mainPrompt {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.browseText {
+  color: #6c4dff;
+  text-decoration: underline;
+}
+
+.subPrompt {
+  font-size: 11px;
+  color: #64748b;
+  margin: 0;
+}
+
+.errorText {
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.previewCard {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.previewCard:hover {
+  transform: scale(1.03);
+}
+
+.coverCard {
+  border-color: #6c4dff;
+  box-shadow: 0 0 0 2px rgba(108, 77, 255, 0.2);
+}
+
+.thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverBadge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: #6c4dff;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 15, 25, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  padding: 0.5rem;
+}
+
+.previewCard:hover .cardOverlay {
+  opacity: 1;
+}
+
+.actionBtn {
+  width: 100%;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  border: none;
+  border-radius: 4px;
+  background: #fff;
+  color: #1e293b;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.actionBtn:hover {
+  background: #f1f5f9;
+}
+
+.deleteBtn {
+  background: #ef4444;
+  color: #fff;
+}
+
+.deleteBtn:hover {
+  background: #e11d48;
+}

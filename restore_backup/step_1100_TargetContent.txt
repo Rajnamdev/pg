@@ -1,0 +1,1 @@
+"  if (!photos.length) {\n    return (\n      <div className={styles.gallery}>\n        <div className={styles.coverPhoto}>\n          <div className={styles.photoPlaceholder}>\n            🏢\n            <span>No Photos Available</span>\n          </div>\n        </div>\n      </div>\n    )\n  }"

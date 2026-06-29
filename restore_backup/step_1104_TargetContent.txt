@@ -1,0 +1,1 @@
+"          <div className={styles.photoPlaceholder}>\n            🏢\n            <span>No Image Found</span>\n          </div>"

@@ -1,0 +1,475 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────────────────────
+// ENUMS
+// ─────────────────────────────────────────
+
+enum Role {
+  OWNER
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  PENDING
+  SUSPENDED
+}
+
+enum GenderType {
+  BOYS
+  GIRLS
+  BOTH
+}
+
+enum PgStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum RoomType {
+  SINGLE
+  DOUBLE
+  TRIPLE
+  QUAD
+}
+
+enum InquiryContactedVia {
+  FORM
+  WHATSAPP
+  CALL
+}
+
+enum InquiryStatus {
+  NEW
+  SEEN
+  RESPONDED
+}
+
+enum TenantStatus {
+  ACTIVE
+  VACATED
+}
+
+enum RentPaymentStatus {
+  UNPAID
+  PARTIAL
+  PAID
+}
+
+enum PaymentMethod {
+  CASH
+  UPI
+  BANK
+  OTHER
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+// ─────────────────────────────────────────
+// TABLE 1: users (Owners + Admin)
+// ─────────────────────────────────────────
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  phone        String?
+  passwordHash String        @map("password_hash")
+  role         Role          @default(OWNER)
+  status       AccountStatus @default(PENDING)
+  profilePhoto String?       @map("profile_photo")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  // Relations
+  pgs                Pg[]
+  tenants            Tenant[]
+  rentPayments       RentPayment[]
+  notes              OwnerNote[]
+  maintenanceTickets MaintenanceTicket[]
+  auditLogs          AuditLog[]
+
+  @@map("users")
+}
+
+// ─────────────────────────────────────────
+// TABLE 2: pgs (Main PG Listings)
+// ─────────────────────────────────────────
+
+model Pg {
+  id              String     @id @default(uuid())
+  ownerId         String     @map("owner_id")
+  name            String
+  slug            String     @unique
+  description     String?
+  address         String
+  localityId      String?    @map("locality_id")
+  city            String     @default("Bhopal")
+  state           String     @default("Madhya Pradesh")
+  pincode         String?
+  latitude        Decimal?   @db.Decimal(10, 8)
+  longitude       Decimal?   @db.Decimal(11, 8)
+  genderType      GenderType @map("gender_type")
+  ownerContact    String     @map("owner_contact")
+  platformContact String     @default("8976487428") @map("platform_contact")
+  status          PgStatus   @default(PENDING)
+  isFeatured      Boolean    @default(false) @map("is_featured")
+  featuredUntil   DateTime?  @map("featured_until")
+  viewsCount      Int        @default(0) @map("views_count")
+  rejectionReason String?    @map("rejection_reason")
+  createdAt       DateTime   @default(now()) @map("created_at")
+  updatedAt       DateTime   @updatedAt @map("updated_at")
+
+  // Relations
+  owner              User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  locality           Locality?          @relation(fields: [localityId], references: [id])
+  rooms              Room[]
+  amenities          Amenity?
+  rules              PgRule?
+  photos             PgPhoto[]
+  inquiries          Inquiry[]
+  reviews            Review[]
+  tenants            Tenant[]
+  reveals            ContactReveal[]
+  savedPgs           SavedPg[]
+  rentPayments       RentPayment[]
+  maintenanceTickets MaintenanceTicket[]
+
+  @@map("pgs")
+}
+
+
+// ─────────────────────────────────────────
+// TABLE 3: rooms (Room Types Per PG)
+// ─────────────────────────────────────────
+
+model Room {
+  id             String   @id @default(uuid())
+  pgId           String   @map("pg_id")
+  type           RoomType
+  pricePerMonth  Int      @map("price_per_month")
+  totalBeds      Int      @default(1) @map("total_beds")
+  availableBeds  Int      @default(1) @map("available_beds")
+  depositAmount  Int      @default(0) @map("deposit_amount")
+  isAvailable    Boolean  @default(true) @map("is_available")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  pg Pg @relation(fields: [pgId], references: [id], onDelete: Cascade)
+
+  @@map("rooms")
+}
+
+// ─────────────────────────────────────────
+// TABLE 4: amenities (Per PG Features)
+// ─────────────────────────────────────────
+
+model Amenity {
+  id           String  @id @default(uuid())
+  pgId         String  @unique @map("pg_id")
+  wifi         Boolean @default(false)
+  foodIncluded Boolean @default(false) @map("food_included")
+  ac           Boolean @default(false)
+  laundry      Boolean @default(false)
+  parking      Boolean @default(false)
+  geyser       Boolean @default(false)
+  tv           Boolean @default(false)
+  studyRoom    Boolean @default(false) @map("study_room")
+  cctv         Boolean @default(false)
+  water24hr    Boolean @default(false) @map("water_24hr")
+  powerBackup  Boolean @default(false) @map("power_backup")
+  lift         Boolean @default(false)
+  gym          Boolean @default(false)
+
+  pg Pg @relation(fields: [pgId], references: [id], onDelete: Cascade)
+
+  @@map("amenities")
+}
+
+// ─────────────────────────────────────────
+// TABLE 5: pg_rules (House Rules Per PG)
+// ─────────────────────────────────────────
+
+model PgRule {
+  id               String   @id @default(uuid())
+  pgId             String   @unique @map("pg_id")
+  curfewTime       String?  @map("curfew_time")
+  visitorsAllowed  Boolean  @default(true) @map("visitors_allowed")
+  petsAllowed      Boolean  @default(false) @map("pets_allowed")
+  smokingAllowed   Boolean  @default(false) @map("smoking_allowed")
+  cookingAllowed   Boolean  @default(false) @map("cooking_allowed")
+  drinkingAllowed  Boolean  @default(false) @map("drinking_allowed")
+  customRules      String?  @map("custom_rules")
+
+  pg Pg @relation(fields: [pgId], references: [id], onDelete: Cascade)
+
+  @@map("house_rules")
+}
+
+// ─────────────────────────────────────────
+// TABLE 6: pg_photos (Images Per PG)
+// ─────────────────────────────────────────
+
+model PgPhoto {
+  id         String   @id @default(uuid())
+  pgId       String   @map("pg_id")
+  url        String
+  altText    String?  @map("alt_text")
+  isCover    Boolean  @default(false) @map("is_cover")
+  sortOrder  Int      @default(0) @map("sort_order")
+  uploadedAt DateTime @default(now()) @map("uploaded_at")
+
+  pg Pg @relation(fields: [pgId], references: [id], onDelete: Cascade)
+
+  @@map("pg_photos")
+}
+
+// ─────────────────────────────────────────
+// TABLE 7: inquiries (Student Contact Records)
+// ─────────────────────────────────────────
+
+model Inquiry {
+  id            String               @id @default(uuid())
+  pgId          String               @map("pg_id")
+  studentName   String               @map("student_name")
+  studentPhone  String?              @map("student_phone")
+  studentEmail  String?              @map("student_email")
+  message       String?
+  contactedVia  InquiryContactedVia  @default(FORM) @map("contacted_via")
+  status        InquiryStatus        @default(NEW)
+  createdAt     DateTime             @default(now()) @map("created_at")
+
+  pg Pg @relation(fields: [pgId], references: [id], onDelete: Cascade)
+
+  @@map("inquiries")
+}
+
+// ─────────────────────────────────────────
+// TABLE 8: reviews (Student Reviews - Phase 2)
+// ─────────────────────────────────────────
+
+model Review {
+  id           String   @id @default(uuid())
+  pgId         String   @map("pg_id")
+  studentId    String   @map("student_id")
+  studentName  String   @map("student_name")
+  rating       Int
+  comment      String?
+  isApproved   Boolean  @default(false) @map("is_approved")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  pg      Pg          @relation(fields: [pgId], references: [id], onDelete: Cascade)
+  student StudentLead @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, pgId])
+  @@map("reviews")
+}
+
+// ─────────────────────────────────────────
+// TABLE 9: localities (Area/Zone Master Data)
+// ─────────────────────────────────────────
+
+model Locality {
+  id              String   @id @default(uuid())
+  name            String
+  city            String   @default("Bhopal")
+  photoUrl        String?  @map("photo_url")
+  nearbyColleges  String[] @map("nearby_colleges")
+  isActive        Boolean  @default(true) @map("is_active")
+
+  pgs Pg[]
+
+  @@map("localities")
+}
+
+// ─────────────────────────────────────────
+// TABLE 10: tenants (Owner Tool - Tenant Records)
+// ─────────────────────────────────────────
+
+model Tenant {
+  id            String       @id @default(uuid())
+  pgId          String       @map("pg_id")
+  ownerId       String       @map("owner_id")
+  name          String
+  phone         String?
+  roomType      RoomType     @map("room_type")
+  roomNumber    String?      @map("room_number")
+  rentAmount    Int          @map("rent_amount")
+  depositPaid   Int          @default(0) @map("deposit_paid")
+  dueDateDay    Int          @default(1) @map("due_date_day")
+  moveInDate    DateTime     @map("move_in_date")
+  moveOutDate   DateTime?    @map("move_out_date")
+  status        TenantStatus @default(ACTIVE)
+  createdAt     DateTime     @default(now()) @map("created_at")
+
+  // Relations
+  pg           Pg            @relation(fields: [pgId], references: [id], onDelete: Cascade)
+  owner        User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  rentPayments RentPayment[]
+
+  @@map("tenants")
+}
+
+// ─────────────────────────────────────────
+// TABLE 11: rent_payments (Monthly Rent Cycle)
+// ─────────────────────────────────────────
+
+model RentPayment {
+  id            String            @id @default(uuid())
+  tenantId      String            @map("tenant_id")
+  pgId          String            @map("pg_id")
+  ownerId       String            @map("owner_id")
+  month         Int
+  year          Int
+  rentDue       Int               @map("rent_due")
+  amountPaid    Int               @default(0) @map("amount_paid")
+  balance       Int               @default(0)
+  status        RentPaymentStatus @default(UNPAID)
+  paidDate      DateTime?         @map("paid_date")
+  paymentMethod PaymentMethod     @default(CASH) @map("payment_method")
+  note          String?
+  createdAt     DateTime          @default(now()) @map("created_at")
+  updatedAt     DateTime          @updatedAt @map("updated_at")
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  owner  User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  pg     Pg     @relation(fields: [pgId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, month, year])
+  @@map("rent_payments")
+}
+
+// ─────────────────────────────────────────
+// TABLE 12: owner_notes (Private Notepad)
+// ─────────────────────────────────────────
+
+model OwnerNote {
+  id        String   @id @default(uuid())
+  ownerId   String   @map("owner_id")
+  pgId      String?  @map("pg_id")
+  title     String?
+  body      String
+  tags      String[] @default([])
+  isPinned  Boolean  @default(false) @map("is_pinned")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@map("owner_notes")
+}
+
+// ─────────────────────────────────────────
+// TABLE 13: student_leads (OTP Auth Student Accounts)
+// ─────────────────────────────────────────
+model StudentLead {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  phone     String
+  otpCode   String?  @map("otp_code")
+  otpExpiry DateTime? @map("otp_expiry")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  reveals   ContactReveal[]
+  savedPgs  SavedPg[]
+  reviews   Review[]
+
+  @@map("student_leads")
+}
+
+// ─────────────────────────────────────────
+// TABLE 14: contact_reveals (Click Logs)
+// ─────────────────────────────────────────
+model ContactReveal {
+  id          String   @id @default(uuid())
+  studentId   String   @map("student_id")
+  pgId        String   @map("pg_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  // Relations
+  student     StudentLead @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  pg          Pg          @relation(fields: [pgId], references: [id], onDelete: Cascade)
+
+  @@map("contact_reveals")
+}
+
+// ─────────────────────────────────────────
+// TABLE 15: saved_pgs (Student Bookmarks)
+// ─────────────────────────────────────────
+model SavedPg {
+  id          String   @id @default(uuid())
+  studentId   String   @map("student_id")
+  pgId        String   @map("pg_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  // Relations
+  student     StudentLead @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  pg          Pg          @relation(fields: [pgId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, pgId])
+  @@map("saved_pgs")
+}
+
+// ─────────────────────────────────────────
+// TABLE 16: maintenance_tickets (Owner Tooling)
+// ─────────────────────────────────────────
+model MaintenanceTicket {
+  id          String          @id @default(uuid())
+  pgId        String          @map("pg_id")
+  ownerId     String          @map("owner_id")
+  title       String
+  description String?
+  roomNumber  String?         @map("room_number")
+  status      TicketStatus    @default(OPEN)
+  priority    TicketPriority  @default(NORMAL)
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+
+  pg    Pg   @relation(fields: [pgId],    references: [id], onDelete: Cascade)
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@map("maintenance_tickets")
+}
+
+// ─────────────────────────────────────────
+// TABLE 17: audit_logs (Technical Audit Logs)
+// ─────────────────────────────────────────
+model AuditLog {
+  id         String   @id @default(uuid())
+  adminId    String   @map("admin_id")
+  action     String   // "APPROVED" | "REJECTED" | "SUSPENDED" | "FEATURED"
+  targetType String   @map("target_type") // "PG" | "OWNER"
+  targetId   String   @map("target_id")
+  reason     String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  admin      User     @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@map("audit_logs")
+}
+
+
+
